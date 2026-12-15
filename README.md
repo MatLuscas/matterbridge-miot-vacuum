@@ -104,11 +104,11 @@ The plugin has **no npm packages of its own at runtime**. Matterbridge provides 
 
 ## Installation
 
-1. Download this repository and run `npm install && npm run stage` (Node.js 22.18 or newer). That builds the plugin into `.deploy/matterbridge-miot-vacuum`.
-2. Copy that folder to the machine running Matterbridge, to a place that survives updates (with the Home Assistant add-on for example below `/addons/matterbridge/plugins/`).
-3. In the Matterbridge frontend, enter the path under *Plugins* and choose **Add**.
-4. Configure the plugin and restart Matterbridge.
-5. The robot appears under *Devices* with its own QR code for Apple Home.
+1. In the Matterbridge frontend, enter `matterbridge-miot-vacuum` under *Plugins* and choose **Install**.
+2. Configure the plugin (see below) and restart Matterbridge.
+3. The robot appears under *Devices* with its own QR code for Apple Home.
+
+To build it yourself, run `npm install && npm run stage` (Node.js 22.18 or newer), copy `.deploy/matterbridge-miot-vacuum` to the Matterbridge machine and add its path under *Plugins*.
 
 ## Configuration
 

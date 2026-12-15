@@ -12,15 +12,22 @@
     "type": "git",
     "url": "git+https://github.com/MatLuscas/matterbridge-miot-vacuum.git"
   },
+  "homepage": "https://github.com/MatLuscas/matterbridge-miot-vacuum#readme",
+  "bugs": {
+    "url": "https://github.com/MatLuscas/matterbridge-miot-vacuum/issues"
+  },
   "engines": {
     "node": ">=22.18.0"
   },
   "keywords": [
     "matterbridge",
+    "matterbridge-plugin",
     "matter",
     "apple home",
     "home assistant",
-    "robot vacuum"
+    "robot vacuum",
+    "xiaomi miot",
+    "jonr"
   ],
   "files": [
     "dist",
