@@ -1,5 +1,7 @@
 # matterbridge-miot-vacuum
 
+[![npm](https://img.shields.io/npm/v/matterbridge-miot-vacuum)](https://www.npmjs.com/package/matterbridge-miot-vacuum)
+
 A [Matterbridge](https://github.com/Luligu/matterbridge) plugin that brings a robot vacuum from Home Assistant to Apple Home as a full **Matter robot vacuum**: with rooms, cleaning modes, pause, errors and battery.
 
 I built it for my own robot, a JONR P20 Pro connected through the [Xiaomi Miot](https://github.com/al-one/hass-xiaomi-miot) integration. Everything about the home (entities, rooms, scripts) is configuration, everything about the robot model is one profile file.
