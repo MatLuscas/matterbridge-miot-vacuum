@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.deploy/
+*.tgz
+.env
+.env.*
+*.local.json
+.DS_Store

@@ -1,0 +1,255 @@
+{
+  "title": "Matterbridge Miot Vacuum",
+  "description": "Saugroboter aus Home Assistant als Matter-Saugroboter (Räume, Modi, Fehler)",
+  "type": "object",
+  "required": [
+    "entityPrefix"
+  ],
+  "properties": {
+    "name": {
+      "description": "Plugin Name",
+      "type": "string",
+      "readOnly": true,
+      "ui:widget": "hidden"
+    },
+    "type": {
+      "description": "Plugin Type",
+      "type": "string",
+      "readOnly": true,
+      "ui:widget": "hidden"
+    },
+    "host": {
+      "title": "Home Assistant URL",
+      "description": "WebSocket-URL von Home Assistant, z. B. ws://homeassistant.local:8123. Leer = Umgebungsvariable HA_URL",
+      "type": "string"
+    },
+    "token": {
+      "title": "Long-Lived Access Token",
+      "description": "Home Assistant: Profil > Sicherheit > Langlebige Zugangs-Token. Leer = Umgebungsvariable HA_TOKEN",
+      "type": "string",
+      "ui:widget": "password"
+    },
+    "deviceName": {
+      "title": "Gerätename",
+      "description": "Name des Matter-Nodes. Eine Änderung erzeugt einen neuen Node (neu koppeln).",
+      "type": "string",
+      "default": "Saugroboter"
+    },
+    "serialNumber": {
+      "title": "Seriennummer",
+      "description": "Frei wählbar, eindeutig je Roboter",
+      "type": "string",
+      "default": "MIOT-VACUUM-1"
+    },
+    "vendorName": {
+      "title": "Hersteller",
+      "description": "Erscheint in den Gerätedetails, höchstens 32 Zeichen",
+      "type": "string",
+      "maxLength": 32,
+      "default": "Home Assistant"
+    },
+    "productName": {
+      "title": "Modell",
+      "description": "Erscheint in den Gerätedetails, höchstens 32 Zeichen",
+      "type": "string",
+      "maxLength": 32,
+      "default": "Robot Vacuum"
+    },
+    "model": {
+      "title": "Robotermodell",
+      "description": "Profil mit Status, Modi und Fehlercodes des Modells (src/models)",
+      "type": "string",
+      "enum": [
+        "jonr-p20-pro"
+      ],
+      "default": "jonr-p20-pro"
+    },
+    "entityPrefix": {
+      "title": "Entitäts-Präfix",
+      "description": "Gemeinsamer Teil der Entitäten: my_robot steht für vacuum.my_robot_robot_cleaner, sensor.my_robot_status usw.",
+      "type": "string",
+      "default": "my_robot"
+    },
+    "entities": {
+      "title": "Abweichende Entitäten",
+      "description": "Nur ausfüllen, was nicht dem Präfix folgt",
+      "type": "object",
+      "properties": {
+        "vacuum": {
+          "title": "vacuum",
+          "description": "vacuum.<präfix>_robot_cleaner",
+          "type": "string"
+        },
+        "status": {
+          "title": "status",
+          "description": "sensor.<präfix>_status",
+          "type": "string"
+        },
+        "error": {
+          "title": "error",
+          "description": "sensor.<präfix>_error",
+          "type": "string"
+        },
+        "battery": {
+          "title": "battery",
+          "description": "sensor.<präfix>_battery_level",
+          "type": "string"
+        },
+        "cleanMode": {
+          "title": "cleanMode",
+          "description": "select.<präfix>_clean_mode (Ist-Wert)",
+          "type": "string"
+        },
+        "fanMode": {
+          "title": "fanMode",
+          "description": "select.<präfix>_fan_mode (Ist-Wert)",
+          "type": "string"
+        },
+        "setCleanMode": {
+          "title": "setCleanMode",
+          "description": "select.<präfix>_set_clean_mode",
+          "type": "string"
+        },
+        "setFanMode": {
+          "title": "setFanMode",
+          "description": "select.<präfix>_set_fan_mode",
+          "type": "string"
+        },
+        "stopClean": {
+          "title": "stopClean",
+          "description": "button.<präfix>_stop_clean, sonst vacuum.stop",
+          "type": "string"
+        },
+        "locate": {
+          "title": "locate",
+          "description": "button.<präfix>_seek_robot, sonst vacuum.locate",
+          "type": "string"
+        },
+        "task": {
+          "title": "task",
+          "description": "Optional: input_text mit den Räumen der laufenden Aufgabe als JSON-Liste, z. B. [1,2]",
+          "type": "string"
+        }
+      }
+    },
+    "roomScript": {
+      "title": "Raum-Skript",
+      "description": "Skript, das mit der Variable rooms (Liste der Raum-ids, leer = alles) die Reinigung startet. Leer = keine Raumauswahl, Start über vacuum.start.",
+      "type": "string",
+      "default": "script.robot_clean_rooms"
+    },
+    "mapName": {
+      "title": "Name der Karte",
+      "description": "Name der Karte, auf der die Räume liegen",
+      "type": "string",
+      "default": "Wohnung",
+      "maxLength": 64
+    },
+    "rooms": {
+      "title": "Räume",
+      "description": "id = Raum-id des Roboters. type (Matter-Raumtyp wie Kitchen) für Apple Home leer lassen.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "name": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "name"
+        ]
+      }
+    },
+    "suctionModes": {
+      "title": "Saugkraft-Modi",
+      "description": "Zusätzlich 'Saugen leise', 'Saugen max' und 'Saugen max & Wischen' anbieten",
+      "type": "boolean",
+      "default": true
+    },
+    "reportStationErrors": {
+      "title": "Stationsfehler melden",
+      "description": "Fehler der Station (Frischwasser, Schmutzwasser, Staubbeutel) in Apple Home zeigen, solange der Roboter steht. Achtung: Im Fehlerzustand lässt Apple Home keinen Start zu.",
+      "type": "boolean",
+      "default": false
+    },
+    "errorCodes": {
+      "title": "Weitere Fehlercodes",
+      "description": "Ergänzt oder ersetzt die mitgelieferten Codes",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "title": "Code",
+            "type": "integer"
+          },
+          "state": {
+            "title": "Matter-Fehler",
+            "type": "string",
+            "enum": [
+              "UnableToStartOrResume",
+              "UnableToCompleteOperation",
+              "CommandInvalidInState",
+              "FailedToFindChargingDock",
+              "Stuck",
+              "DustBinMissing",
+              "DustBinFull",
+              "WaterTankEmpty",
+              "WaterTankMissing",
+              "WaterTankLidOpen",
+              "MopCleaningPadMissing",
+              "LowBattery",
+              "CannotReachTargetArea",
+              "DirtyWaterTankFull",
+              "DirtyWaterTankMissing",
+              "WheelsJammed",
+              "BrushJammed",
+              "NavigationSensorObscured"
+            ]
+          },
+          "text": {
+            "title": "Text",
+            "type": "string",
+            "maxLength": 64
+          }
+        },
+        "required": [
+          "code",
+          "state"
+        ]
+      }
+    },
+    "mapObject": {
+      "title": "Cloud-Karte (obj_name)",
+      "description": "Nur Xiaomi Miot: obj_name der Cloud-Karte. Damit meldet der Roboter den aktuellen Raum. Leer = aus.",
+      "type": "string",
+      "default": ""
+    },
+    "mapIntervalSeconds": {
+      "title": "Karte lesen alle … Sekunden",
+      "type": "integer",
+      "minimum": 1,
+      "default": 15
+    },
+    "debug": {
+      "title": "Debug",
+      "type": "boolean",
+      "default": false
+    },
+    "unregisterOnShutdown": {
+      "title": "Unregister On Shutdown",
+      "type": "boolean",
+      "default": false,
+      "ui:widget": "hidden"
+    }
+  }
+}

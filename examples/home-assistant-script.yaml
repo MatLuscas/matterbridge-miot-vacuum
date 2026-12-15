@@ -1,0 +1,29 @@
+# Beispiel für das Raum-Skript (roomScript) in Home Assistant.
+# Das Plugin ruft es mit der Variable "rooms" auf: Liste der Raum-ids, leer = ganze Wohnung.
+# Dieses Beispiel ist für die Integration Xiaomi Miot. siid/aiid und die Parameter hängen vom
+# Modell ab (siehe home.miot-spec.com), andere Integrationen haben eigene Dienste für Räume.
+robot_clean_rooms:
+  alias: Räume reinigen
+  mode: restart
+  fields:
+    rooms:
+      name: Räume
+      description: Liste von Raum-ids, z. B. [1, 2]. Leer = ganze Wohnung
+      example: '[1, 2]'
+      selector:
+        object: {}
+  sequence:
+    - action: xiaomi_miot.call_action
+      data:
+        entity_id: vacuum.my_robot_robot_cleaner
+        siid: 17
+        aiid: 1
+        params: >-
+          {{ [3, '[' ~ (rooms | map('int') | join(',')) ~ ']']
+             if rooms is defined and rooms | length > 0 else [1, '[]'] }}
+    # Optional: Räume merken, damit der Fortschritt auch nach einem Neustart stimmt (entities.task)
+    - action: input_text.set_value
+      target:
+        entity_id: input_text.robot_task
+      data:
+        value: "{{ '[' ~ (rooms | default([]) | map('int') | join(',')) ~ ']' }}"

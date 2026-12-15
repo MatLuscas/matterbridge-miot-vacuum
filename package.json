@@ -1,0 +1,48 @@
+{
+  "name": "matterbridge-miot-vacuum",
+  "version": "1.0.0",
+  "description": "Robot vacuum from Home Assistant for Matter",
+  "author": "Mats Sauermann",
+  "license": "MIT",
+  "type": "module",
+  "main": "dist/module.js",
+  "types": "dist/module.d.ts",
+  "private": true,
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/MatLuscas/matterbridge-miot-vacuum.git"
+  },
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "keywords": [
+    "matterbridge",
+    "matter",
+    "apple home",
+    "home assistant",
+    "robot vacuum"
+  ],
+  "files": [
+    "dist",
+    "matterbridge-miot-vacuum.config.json",
+    "matterbridge-miot-vacuum.schema.json"
+  ],
+  "scripts": {
+    "build": "rm -rf dist && tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json",
+    "lint": "eslint .",
+    "test": "node --test 'test/*.test.ts'",
+    "test:e2e": "npm run stage && node --test test/e2e/*.test.ts",
+    "stage": "npm run build && node scripts/stage.ts"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^24.19.5",
+    "@types/ws": "^8.18.2",
+    "eslint": "^10.17.0",
+    "matterbridge": "3.11.0",
+    "typescript": "~5.9.3",
+    "typescript-eslint": "^8.76.0",
+    "ws": "^8.23.2"
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "name": "matterbridge-miot-vacuum",
+  "type": "DynamicPlatform",
+  "host": "",
+  "token": "",
+  "deviceName": "Saugroboter",
+  "serialNumber": "MIOT-VACUUM-1",
+  "vendorName": "Home Assistant",
+  "productName": "Robot Vacuum",
+  "model": "jonr-p20-pro",
+  "entityPrefix": "my_robot",
+  "entities": {},
+  "roomScript": "script.robot_clean_rooms",
+  "mapName": "Wohnung",
+  "rooms": [
+    { "id": 1, "name": "Wohnzimmer" },
+    { "id": 2, "name": "Küche" },
+    { "id": 3, "name": "Flur" },
+    { "id": 4, "name": "Schlafzimmer" }
+  ],
+  "suctionModes": true,
+  "reportStationErrors": false,
+  "errorCodes": [],
+  "mapObject": "",
+  "mapIntervalSeconds": 15,
+  "debug": false,
+  "unregisterOnShutdown": false
+}
