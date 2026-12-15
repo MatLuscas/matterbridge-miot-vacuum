@@ -59,6 +59,8 @@ export class VacuumPlatform extends MatterbridgeDynamicPlatform {
   private mapTimer: NodeJS.Timeout | undefined;
   private mapBusy = false;
   private taskActive = false;
+  /** The task was started from Matter, so its rooms are certain */
+  private roomsKnown = false;
   /** Areas of the running task for ServiceArea.progress */
   private progress: ServiceArea.Progress[] = [];
 
@@ -284,6 +286,7 @@ export class VacuumPlatform extends MatterbridgeDynamicPlatform {
       const stored = this.states.get(this.settings.entities.task)?.state;
       // A start from Matter knows its rooms; the stored list may still be the one of the last task.
       const areas = requested ? taskRooms(undefined, requested, this.roomIds) : taskRooms(stored, this.selectedAreas(), this.roomIds);
+      this.roomsKnown = requested !== undefined;
       this.progress = startProgress(areas);
       this.log.info(`Task started: ${this.roomNames(areas)}`);
     } else {
@@ -300,7 +303,7 @@ export class VacuumPlatform extends MatterbridgeDynamicPlatform {
     const previous = rvc.getAttribute(ServiceArea.id, 'currentArea', this.log) as number | null | undefined;
     await rvc.updateAttribute(ServiceArea.id, 'currentArea', room, this.log);
     if (room === previous || !this.taskActive || room === null) return;
-    this.progress = enterRoom(this.progress, room, this.roomIds);
+    this.progress = enterRoom(this.progress, room, this.roomIds, this.roomsKnown);
     await this.writeProgress();
   }
 
