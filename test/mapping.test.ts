@@ -43,16 +43,15 @@ test('falls back to vacuum entity when status sensor is unavailable', () => {
 
 test('robot errors map to Matter error states', () => {
   assert.equal(errorFromCode(4005, robot.errorCodes)?.errorStateId, Err.WheelsJammed);
-  assert.equal(errorFromCode(4008, robot.errorCodes)?.errorStateId, Err.Stuck);
+  assert.equal(errorFromCode(4008, robot.errorCodes)?.errorStateId, Err.NavigationSensorObscured);
+  assert.equal(errorFromCode(4012, robot.errorCodes)?.errorStateId, Err.Stuck);
   assert.equal(errorFromCode(4501, robot.errorCodes)?.errorStateId, Err.DustBinMissing);
   assert.equal(errorFromCode(4502, robot.errorCodes)?.errorStateId, Err.WaterTankEmpty);
-  assert.equal(errorFromCode(4503, robot.errorCodes)?.errorStateId, Err.WaterTankMissing);
-  assert.equal(errorFromCode(4504, robot.errorCodes)?.errorStateId, Err.DirtyWaterTankFull);
-  assert.equal(errorFromCode(4505, robot.errorCodes)?.errorStateId, Err.DirtyWaterTankMissing);
+  assert.equal(errorFromCode(4503, robot.errorCodes)?.errorStateId, Err.DirtyWaterTankFull);
   assert.equal(errorFromCode(1234, robot.errorCodes)?.errorStateId, Err.UnableToCompleteOperation);
   assert.equal(errorFromCode(0, robot.errorCodes), undefined);
 
-  const stuck = toRvcState({ activity: robot.status['sleeping'], vacuumState: 'idle', error: 4008 }, true, robot.errorCodes);
+  const stuck = toRvcState({ activity: robot.status['sleeping'], vacuumState: 'idle', error: 4012 }, true, robot.errorCodes);
   assert.equal(stuck.operationalState, Op.Error);
   assert.equal(stuck.operationalError.errorStateId, Err.Stuck);
   assert.equal(stuck.runMode, RUN_MODE_IDLE);
@@ -62,7 +61,7 @@ test('stale robot error is ignored while the robot moves or sits in the station'
   assert.equal(toRvcState({ activity: robot.status['sweeping'], vacuumState: 'cleaning', error: 4005 }, false, robot.errorCodes).operationalState, Op.Running);
   assert.equal(toRvcState({ activity: robot.status['sleeping'], vacuumState: 'docked', error: 4005 }, false, robot.errorCodes).operationalState, Op.Docked);
   assert.equal(toRvcState({ activity: robot.status['charging'], vacuumState: 'docked', error: 4005 }, false, robot.errorCodes).operationalState, Op.Charging);
-  assert.equal(toRvcState({ activity: robot.status['paused'], vacuumState: 'paused', error: 4008 }, false, robot.errorCodes).operationalError.errorStateId, Err.Stuck);
+  assert.equal(toRvcState({ activity: robot.status['paused'], vacuumState: 'paused', error: 4012 }, false, robot.errorCodes).operationalError.errorStateId, Err.Stuck);
 });
 
 test('station errors show only while the robot rests, and can be switched off', () => {

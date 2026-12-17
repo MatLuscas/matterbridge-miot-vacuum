@@ -139,7 +139,7 @@ test('pause and resume', async () => {
 
 test('an error on the way is shown and disappears once solved', async () => {
   const error = () => vacuum.stateOf(RvcOperationalStateClient).operationalError.errorStateId;
-  hass.robot.fail(4008);
+  hass.robot.fail(4012);
   await until('stuck', () => opState() === Op.Error && error() === Err.Stuck);
   hass.robot.resume();
   await until('running again', () => opState() === Op.Running && error() === Err.NoError);

@@ -78,13 +78,17 @@ Xiaomi Miot supports a wide range of Xiaomi Home devices, but every model uses i
 
 | Code | Meaning | Matter |
 |---|---|---|
+| 4001 | dust box missing | DustBinMissing |
+| 4003, 4004 | roller or side brush entangled | BrushJammed |
 | 4005 | drive wheel blocked | WheelsJammed |
-| 4008 | stuck | Stuck |
+| 4007, 4008, 4011 | laser sensor obstructed, blocked or cover jammed | NavigationSensorObscured |
+| 4009, 4012, 4014, 4016 | wheel slipping, stuck, suspended, tilted | Stuck |
+| 4017, 4018 | start in a restricted zone or on carpet | UnableToStartOrResume |
+| 4021 | mop pad holder missing | MopCleaningPadMissing |
 | 4501 | dust bag missing | DustBinMissing |
-| 4502 | clean water tank empty | WaterTankEmpty |
-| 4503 | clean water tank missing | WaterTankMissing |
-| 4504 | dirty water tank full | DirtyWaterTankFull |
-| 4505 | dirty water tank missing | DirtyWaterTankMissing |
+| 4502 | clean water tank empty or missing | WaterTankEmpty |
+| 4503 | dirty water tank full or missing | DirtyWaterTankFull |
+| 4006, 4013, 4020, 4506, 4507, 4901–4903 | sensor, mop and water problems, with their own text | UnableToCompleteOperation |
 | other | unknown error | UnableToCompleteOperation |
 
 </details>
