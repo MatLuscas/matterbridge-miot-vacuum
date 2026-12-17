@@ -173,11 +173,6 @@ Unit tests cover the mapping and the connection. In the end-to-end tests a real 
 
 I built this with Claude Code. Requirements, decisions and acceptance were mine, the implementation was joint work. Many rules above come from watching the real robot, such as the stale error code after docking, and are covered by tests. The end-to-end test paid off early: it found that "paused" could flip back to "running" when Home Assistant reported two entities shortly after each other, something the unit tests could not see.
 
-## More projects
-
-- **[Smart home dashboard](https://github.com/MatLuscas/smart-home-dashboard-demo)** (Angular): my own interface for Home Assistant
-- **[TV launcher](https://github.com/MatLuscas/android-tv-launcher)** (Java): home screen for Android TV, connected to Home Assistant
-
 ## License
 
 [MIT](LICENSE) · Mats Sauermann · https://github.com/MatLuscas
